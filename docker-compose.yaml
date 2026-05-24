@@ -1,0 +1,18 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_volume:/root/.ollama
+  versatio:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - versatio_volume:/root/.versatio
+
+volumes:
+  ollama_volume:
+  versatio_volume:
